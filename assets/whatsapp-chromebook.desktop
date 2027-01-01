@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WhatsApp Chromebook
+Comment=WhatsApp Web dalam jendela sendiri, ringan untuk Chromebook
+Exec=whatsapp-chromebook
+Icon=whatsapp-chromebook
+Terminal=false
+Categories=Network;InstantMessaging;
+Keywords=whatsapp;wa;chat;pesan;
+StartupNotify=true
+StartupWMClass=WhatsApp Chromebook
