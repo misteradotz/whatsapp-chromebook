@@ -1,0 +1,55 @@
+{
+  "author": "ClayFit",
+  "build": {
+    "appId": "id.clayfit.whatsappchromebook",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "artifactName": "WhatsApp-Chromebook-${version}.${ext}",
+      "category": "Network",
+      "desktop": {
+        "entry": {
+          "Comment": "WhatsApp Web dalam jendela sendiri, ringan untuk Chromebook",
+          "Name": "WhatsApp Chromebook",
+          "StartupWMClass": "WhatsApp Chromebook"
+        }
+      },
+      "executableName": "whatsapp-chromebook",
+      "icon": "build/icons",
+      "synopsis": "WhatsApp Web dalam jendela sendiri, ringan untuk Chromebook",
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    },
+    "productName": "WhatsApp Chromebook",
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "portable"
+      ]
+    }
+  },
+  "description": "WhatsApp Chromebook - WhatsApp Web multi akun dalam jendela sendiri, ringan untuk Chromebook, sesi login persisten per akun",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "MIT",
+  "main": "src/main.js",
+  "name": "whatsapp-chromebook",
+  "productName": "WhatsApp Chromebook",
+  "scripts": {
+    "dist": "electron-builder --linux AppImage deb",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "start": "electron .",
+    "test": "node --test test/logic.test.js test/accounts.test.js test/ui-click.test.js test/update.test.js test/session.test.js test/install.test.js"
+  },
+  "version": "1.0.0"
+}
