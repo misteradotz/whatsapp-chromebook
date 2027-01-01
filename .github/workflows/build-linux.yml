@@ -1,0 +1,56 @@
+name: Build Linux
+
+# Tag v* (mis. v1.1.0) membangun installer Linux dan menerbitkannya ke
+# GitHub Releases; aplikasi mengecek rilis itu untuk auto-update.
+# workflow_dispatch hanya membangun dan menyimpan artefak, tanpa rilis.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Uji logika
+        run: npm test
+
+      - name: Samakan versi aplikasi dengan tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: npm version --no-git-tag-version "${GITHUB_REF_NAME#v}"
+
+      - name: Bangun installer Linux (AppImage + deb)
+        run: npx electron-builder --linux AppImage deb --publish never
+
+      - name: Simpan artefak build
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatsapp-chromebook
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+
+      - name: Terbitkan ke GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.AppImage dist/*.deb \
+            --title "WhatsApp Chromebook $GITHUB_REF_NAME" \
+            --notes "Installer Linux WhatsApp Chromebook $GITHUB_REF_NAME. Chromebook: unduh .deb lalu klik kanan → Install with Linux, atau jalankan .AppImage dari folder File Linux. Sesi login WhatsApp tetap aman saat update." \
+          || gh release upload "$GITHUB_REF_NAME" dist/*.AppImage dist/*.deb --clobber
