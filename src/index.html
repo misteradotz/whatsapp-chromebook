@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>WhatsApp Chromebook</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; background: #075e54; color: #fff; overflow: hidden; }
+  #bar {
+    height: 44px; flex: 0 0 44px; display: flex; align-items: center; gap: 6px;
+    padding: 0 8px; background: #075e54; overflow: hidden;
+  }
+  #bar .logo { width: 30px; height: 30px; flex: 0 0 auto; display: block; }
+  #tabs {
+    display: flex; align-items: center; gap: 4px; flex: 1 1 auto; min-width: 0;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; padding: 2px 0;
+  }
+  #bar button {
+    border: 0; border-radius: 6px; padding: 6px 9px; cursor: pointer; flex: 0 0 auto;
+    background: rgba(255,255,255,.16); color: #fff; font-size: 13px; white-space: nowrap;
+  }
+  #bar button:hover { background: rgba(255,255,255,.28); }
+  #bar button:disabled { opacity: .45; cursor: default; }
+  #bar button#privacyBtn.on { background: #fff; color: #075e54; font-weight: 700; }
+  #tabs button.tab { background: rgba(255,255,255,.10); max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+  #tabs button.tab.active { background: #fff; color: #075e54; font-weight: 700; }
+  #tabs .badge {
+    display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 5px;
+    border-radius: 9px; background: #25d366; color: #063d36;
+    font-size: 11px; font-weight: 700; text-align: center; vertical-align: 1px;
+  }
+  #panel {
+    display: none; height: 46px; flex: 0 0 46px; align-items: center; gap: 8px;
+    padding: 0 10px; background: #128c7e; font-size: 13px;
+  }
+  #panel.show { display: flex; }
+  #panelText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #panelInput {
+    flex: 0 1 220px; min-width: 90px; border: 0; border-radius: 6px;
+    padding: 7px 9px; font-size: 13px; color: #123;
+  }
+  #panel button {
+    border: 0; border-radius: 6px; padding: 7px 12px; cursor: pointer; flex: 0 0 auto;
+    background: #fff; color: #075e54; font-weight: 700; font-size: 13px;
+  }
+  #panel button.ghost { background: rgba(255,255,255,.2); color: #fff; font-weight: 400; }
+  #panel button.danger { background: #c0392b; color: #fff; }
+  #banner {
+    display: none; align-items: center; gap: 10px; padding: 7px 12px;
+    background: #fff3d6; color: #5b4a12; font-size: 13px;
+  }
+  #banner.show { display: flex; }
+  #banner button {
+    border: 0; border-radius: 6px; padding: 5px 12px; cursor: pointer;
+    background: #128c7e; color: #fff; font-weight: 600;
+  }
+  #banner button:disabled { opacity: .55; cursor: default; }
+  #progressWrap { display: none; flex: 1; height: 8px; border-radius: 4px; background: #e8d9a8; overflow: hidden; }
+  #progressWrap.show { display: block; }
+  #progressBar { height: 100%; width: 0; background: #128c7e; transition: width .2s; }
+</style>
+</head>
+<body>
+  <div id="bar">
+    <img class="logo" src="../build/icon.png" alt="WhatsApp Chromebook" title="WhatsApp Chromebook — bisa lebih dari satu akun">
+    <div id="tabs" role="tablist" aria-label="Akun WhatsApp"></div>
+    <button id="addBtn" title="Tambah akun WhatsApp lain (pindai QR dari smartphone akun itu)">＋ Akun</button>
+    <button id="renameBtn" title="Ganti nama akun aktif">✎</button>
+    <button id="removeBtn" title="Hapus akun aktif dari aplikasi">🗑</button>
+    <button id="reloadBtn" title="Muat ulang akun aktif">↻</button>
+    <button id="privacyBtn" aria-pressed="false" title="Mode Privasi: buramkan isi pesan, nama kontak, pratinjau chat, dan media — arahkan kursor ke chat/pesan untuk memperjelas sementara (Ctrl+Shift+B)">👁 Privasi: Mati</button>
+    <button id="clearCacheBtn" title="Hapus cache semua akun agar tidak lemot — sesi login tetap aman, tidak perlu pindai QR lagi">🧹 Hapus cache</button>
+    <button id="updateBtn" title="Cek versi baru">⬆ Update</button>
+  </div>
+  <div id="panel">
+    <span id="panelText"></span>
+    <input id="panelInput" maxlength="30" autocomplete="off">
+    <button id="panelOk"></button>
+    <button id="panelCancel" class="ghost">Batal</button>
+  </div>
+  <div id="banner">
+    <span id="bannerText"></span>
+    <div id="progressWrap"><div id="progressBar"></div></div>
+    <button id="bannerBtn"></button>
+    <button id="bannerClose" title="Nanti saja">✕</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
