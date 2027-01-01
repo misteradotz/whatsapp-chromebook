@@ -22,6 +22,7 @@
       },
       "executableName": "whatsapp-chromebook",
       "icon": "build/icons",
+      "maintainer": "ClayFit <misteradotz@users.noreply.github.com>",       
       "synopsis": "WhatsApp Web dalam jendela sendiri, ringan untuk Chromebook",
       "target": [
         "AppImage",
